@@ -1,0 +1,13 @@
+# macOS
+.DS_Store
+
+# Local tooling
+.aiox/
+.claude/
+
+# Build artifacts (publish as GitHub Release assets)
+dist/
+
+# Skill test workspaces and evals (local only)
+*-workspace/
+evals/
