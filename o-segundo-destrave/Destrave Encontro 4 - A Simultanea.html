@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destrave · A Simultânea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lexend:wght@300;400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: livro didático interativo da série Destrave, adulto e direto, continuação visual dos encontros 1–3.
+   IDEA: uma partida simultânea — o mestre passa de tabuleiro em tabuleiro; cada aluno joga o seu com um Segundo.
+   PICTURE: arco de tabuleiros em volta do mestre, cada um numa das quatro posições.
+   COLOUR/TYPE: creme pergaminho, ocre, sálvia, teal profundo e terracota da série; Space Grotesk + Lexend + JetBrains Mono.
+   LAYOUT: capa com tabuleiros e roteiro, depois capítulos com uma interação prática cada, fechando com o Plano de Jogo e o quiz. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF5EB,#181713);--ivory:light-dark(#FBF8F1,#211F1A);--sand:light-dark(#EFE6D2,#2A2720);
+--ochre:light-dark(#E9CD92,#4A3C1E);--sage:light-dark(#C7DCD7,#1E3633);--ink:light-dark(#1F1E1A,#F2ECDF);
+--ink2:light-dark(#4E4A40,#C9C1B0);--line:light-dark(#1F1E1A,#8C8474);--soft:light-dark(#CFC5B0,#3B372E);
+--teal:light-dark(#14635C,#6FC2B6);--terra:light-dark(#BC441B,#EB8A62);--ok:light-dark(#1B6840,#7ACB9C);--okbg:light-dark(#DCECE2,#16301F);
+--bad:light-dark(#9B2235,#F08A99);--badbg:light-dark(#F6DDE0,#3A1A20);
+--h:'Space Grotesk',system-ui,sans-serif;--b:'Lexend',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace;
+--leaf:24px 0 24px 0;--leaf2:0 24px 0 24px;--pill:999px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--b);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--h);margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,1.5rem + 3.2vw,3.6rem)}h2{font-size:clamp(1.6rem,1.2rem + 1.5vw,2.3rem)}h3{font-size:1.22rem;font-weight:600}
+p{margin:0 0 .8rem;max-width:68ch}p:last-child{margin-bottom:0}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+.lbl{font-family:var(--m);font-size:.75rem;font-weight:600;color:var(--terra)}
+.card{border:1px solid var(--line);border-radius:var(--leaf);padding:clamp(16px,2.4vw,26px);background:var(--ivory)}
+.card.m{border-radius:var(--leaf2)}.card.o{background:var(--ochre)}.card.s{background:var(--sage)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ga{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.g3,.g4,.ga{grid-template-columns:1fr}}@media(max-width:640px){.g2{grid-template-columns:1fr}}
+button,.btn{font:500 .95rem var(--b);min-height:44px;padding:.55rem 1.1rem;border-radius:var(--pill);border:1px solid var(--line);background:var(--ivory);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;transition:background .12s}
+button:hover,.btn:hover{background:var(--ochre)}button.pri,.btn.pri{background:var(--teal);color:#fff;border-color:var(--teal)}button.pri:hover{background:var(--ink);color:var(--bg)}
+button.on{background:var(--ink);color:var(--bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+input,select,textarea{font:16px var(--b);color:var(--ink);background:var(--ivory);border:1px solid var(--line);border-radius:14px;padding:.6rem .9rem;min-height:44px;width:100%}
+textarea{min-height:84px;resize:vertical}
+label.f{display:grid;gap:4px;font-size:.88rem;font-weight:500}
+blockquote{margin:0;border:1px solid var(--line);border-left:5px solid var(--terra);border-radius:var(--leaf2);padding:16px 20px;background:var(--ivory)}
+blockquote b{font-family:var(--h)}
+.prompt{font:.85rem/1.55 var(--m);white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:var(--leaf2);padding:14px;margin:10px 0}
+.note{font:600 .8rem var(--m);color:var(--ok);min-height:1.2em}
+section.ch{padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--soft)}
+.chh{display:grid;gap:8px;margin-bottom:22px}.chh p{color:var(--ink2)}
+</style>
+</head>
+<body>
+
+<style>
+.prog{position:fixed;top:0;left:0;right:0;height:5px;background:var(--sand);z-index:20}.prog i{display:block;height:100%;width:0;background:var(--terra)}
+.hero{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(18px,3vw,36px);align-items:center}
+.hero .lead{font-size:1.14rem;color:var(--ink2);margin:16px 0 20px}
+.board{border:1px solid var(--line);border-radius:var(--leaf2);background:var(--ochre);padding:14px}
+.board svg{width:100%;height:auto;display:block}
+.agenda{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:2px;border-top:1px solid var(--soft)}
+.agenda li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:12px;padding:8px 0;border-bottom:1px solid var(--soft)}
+.agenda span{font:600 .82rem var(--m);color:var(--teal);white-space:nowrap}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 8px}
+.nav a{font:500 .78rem var(--m);padding:.45rem .85rem;border:1px solid var(--line);border-radius:var(--pill);color:var(--ink);text-decoration:none;background:var(--ivory)}
+.nav a:hover{background:var(--sage)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}}
+</style>
+<div class="prog" aria-hidden="true"><i id="prog"></i></div>
+<header class="wrap">
+  <div class="hero">
+    <div>
+      <div class="lbl">Trilha Destrave · Encontro 4 · Prof. Adriano</div>
+      <h1 style="margin-top:10px">A Simultânea</h1>
+      <p class="lead">Nos três primeiros encontros você ganhou a visão, as peças e a conta. Hoje não tem conteúdo novo para guardar: cada um joga o próprio tabuleiro, com um <strong>Segundo</strong> de IA ao lado, e ninguém sai sem ter feito um lance real.</p>
+      <div class="tabs">
+        <a class="btn pri" href="#instalar">Instalar o Segundo</a>
+        <a class="btn" href="#posicao">Descobrir minha posição</a>
+        <a class="btn" href="#peca">Fazer o lance de hoje</a>
+      </div>
+      <ol class="agenda" aria-label="Roteiro do encontro">
+        <li><span>0–10 min</span>O tabuleiro honesto</li>
+        <li><span>10–25</span>Instalação do Segundo</li>
+        <li><span>25–45</span>Diagnóstico de posição</li>
+        <li><span>45–75</span>O lance forçado</li>
+        <li><span>75–105</span>Simultânea ao vivo</li>
+        <li><span>105–120</span>Peça tocada, peça jogada</li>
+      </ol>
+    </div>
+    <figure class="board" style="margin:0" aria-label="Ilustração: o mestre no centro e quatro tabuleiros, um para cada posição">
+      <svg viewBox="0 0 420 340" role="img" aria-label="O mestre no centro, cercado por quatro tabuleiros">
+        <defs>
+          <pattern id="chk" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="var(--ivory)"/><rect width="8" height="8" fill="var(--sand)"/><rect x="8" y="8" width="8" height="8" fill="var(--sand)"/></pattern>
+          <g id="tab"><rect x="0" y="6" width="96" height="70" rx="2" fill="var(--line)" opacity=".18"/><rect x="0" y="0" width="96" height="70" fill="url(#chk)" stroke="var(--line)"/></g>
+        </defs>
+        <rect x="0" y="0" width="420" height="340" fill="var(--ivory)" stroke="var(--line)"/>
+        <path d="M210 175 L78 82 M210 175 L342 82 M210 175 L78 268 M210 175 L342 268" stroke="var(--teal)" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+        <use href="#tab" x="22" y="34"/><use href="#tab" x="302" y="34"/><use href="#tab" x="22" y="220"/><use href="#tab" x="302" y="220"/>
+        <g font-family="JetBrains Mono,monospace" font-size="11" font-weight="600" fill="var(--ink)">
+          <text x="70" y="124" text-anchor="middle">1 · Sem tese</text>
+          <text x="350" y="124" text-anchor="middle">2 · Tese sem conversa</text>
+          <text x="70" y="310" text-anchor="middle">3 · Conversa sem $</text>
+          <text x="350" y="310" text-anchor="middle">4 · $ sem sistema</text>
+        </g>
+        <circle cx="210" cy="175" r="44" fill="var(--terra)" stroke="var(--line)"/>
+        <path d="M198 196 h24 l-3-8 h-18z M204 188 l2-20 h8 l2 20z M202 168 a8 8 0 1 1 16 0z" fill="var(--ivory)"/>
+        <text x="210" y="240" text-anchor="middle" font-family="Space Grotesk,sans-serif" font-size="14" font-weight="700" fill="var(--ink)">O mestre passa de mesa em mesa</text>
+        <circle cx="70" cy="70" r="9" fill="var(--ink)"/><circle cx="350" cy="70" r="9" fill="var(--teal)"/><circle cx="70" cy="256" r="9" fill="var(--terra)"/><circle cx="350" cy="256" r="9" fill="var(--ok)"/>
+      </svg>
+    </figure>
+  </div>
+  <nav class="nav" aria-label="Capítulos">
+    <a href="#tabuleiro">Tabuleiro honesto</a><a href="#instalar">Instalar o Segundo</a><a href="#posicao">Sua posição</a><a href="#lance">Lance forçado</a><a href="#simul">Simultânea</a><a href="#peca">Peça tocada</a><a href="#plano">Plano de Jogo</a><a href="#quiz">Quiz</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<style>
+.arc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.arc .card{display:grid;gap:6px;align-content:start}
+.arc .card.now{border-width:2px;border-color:var(--terra)}
+.self{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#selfOut{margin-top:6px}
+@media(max-width:900px){.arc{grid-template-columns:1fr 1fr}}@media(max-width:520px){.arc{grid-template-columns:1fr}}
+</style>
+<section class="ch" id="tabuleiro" style="border-top:0">
+  <div class="chh"><span class="lbl">Capítulo 1 · O tabuleiro honesto</span><h2>Vocês já sabem o suficiente. O que falta é o lance.</h2>
+  <p>Os três encontros terminaram com o mesmo pedido: ir ao mercado. Por isso este encontro não recapitula. Ele parte de onde cada um de vocês está de fato.</p></div>
+  <div class="arc">
+    <div class="card s"><span class="lbl">Encontro 1</span><h3>A visão</h3><p>A próxima jogada, com prazo, missões diárias e blindagem contra o cisne negro.</p></div>
+    <div class="card o m"><span class="lbl">Encontro 2</span><h3>As peças</h3><p>Produto, oferta, comunicação e vendas. Dez conversas e uma tentativa de pré-venda.</p></div>
+    <div class="card s"><span class="lbl">Encontro 3</span><h3>A conta</h3><p>As cinco dimensões, o preço tirado da conta do cliente e os três preços.</p></div>
+    <div class="card now"><span class="lbl">Hoje</span><h3>O lance</h3><p>Cada um joga o próprio tabuleiro. O professor passa de mesa em mesa.</p></div>
+  </div>
+  <div class="ga" style="margin-top:20px">
+    <blockquote><b>Lacuna saber-fazer</b> (<i>Knowing-Doing Gap</i>, Pfeffer e Sutton): a distância entre saber o que deve ser feito e fazer. Ela não se fecha com mais conteúdo, porque o conteúdo muitas vezes serve de substituto confortável para a ação.</blockquote>
+    <div class="card m">
+      <h3>Desde o último encontro, qual lance real você jogou?</h3>
+      <p style="color:var(--ink2);font-size:.92rem">Responda para você mesmo, com honestidade. Ninguém vê esta resposta.</p>
+      <div class="self" role="group" aria-label="Seu lance desde o último encontro">
+        <button data-s="0">Nenhuma conversa</button><button data-s="1">1 a 3 conversas</button><button data-s="2">4 ou mais conversas</button><button data-s="3">Recebi dinheiro</button>
+      </div>
+      <p id="selfOut" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{list-style:none;counter-reset:s;margin:12px 0 0;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.2rem minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;border:1px solid var(--line);background:var(--ochre);font:600 .85rem var(--m)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--ivory);cursor:pointer;margin-bottom:6px}
+.chk input{width:20px;height:20px;min-height:0;margin-top:3px;accent-color:var(--teal);flex:none}
+</style>
+<section class="ch" id="instalar">
+  <div class="chh"><span class="lbl">Capítulo 2 · Instalação</span><h2>Instale o seu Segundo</h2>
+  <p>O Segundo é uma <strong>skill</strong>: uma pasta com instruções e o método dos três encontros, que funciona no Claude e no ChatGPT. Você recebe o arquivo <code>o-segundo-destrave.zip</code> (ou <code>.skill</code>, que é o mesmo pacote).</p></div>
+  <blockquote style="margin-bottom:18px"><b>Segundo</b>: no xadrez, é o analista que prepara as partidas de um grande mestre. Ele não joga por você. Ele estuda a sua posição com você e aponta o melhor lance.</blockquote>
+  <div class="ga">
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="Plataforma">
+        <button class="on" role="tab" aria-selected="true" data-p="claude">Claude</button><button role="tab" aria-selected="false" data-p="gpt">ChatGPT</button><button role="tab" aria-selected="false" data-p="b">Plano B</button>
+      </div>
+      <ol class="steps" id="instSteps"></ol>
+      <p id="instNote" style="margin-top:12px;font-size:.88rem;color:var(--ink2)"></p>
+    </div>
+    <div class="card s m">
+      <h3>Teste de funcionamento</h3>
+      <p>Abra uma conversa nova e cole:</p>
+      <div class="prompt" id="testPrompt">Segundo, quero destravar a minha próxima jogada. Comece pelo tabuleiro honesto.</div>
+      <button data-copy="testPrompt">Copiar</button> <span class="note" id="note-testPrompt" aria-live="polite"></span>
+      <p style="margin-top:14px"><strong>Funcionou se</strong> ele responder com uma única pergunta sobre o que você faz hoje, para quem e como cobra. Se ele despejar um texto longo sobre estratégia, a skill não foi carregada: confira se ela está ativada.</p>
+      <div style="margin-top:10px">
+        <label class="chk"><input type="checkbox" data-k="i1"> Skill aparece na minha lista e está ativada</label>
+        <label class="chk"><input type="checkbox" data-k="i2"> O teste devolveu uma pergunta, não um texto pronto</label>
+        <label class="chk"><input type="checkbox" data-k="i3"> Tenho à mão meu dossiê, oferta ou anotações das conversas</label>
+      </div>
+    </div>
+  </div>
+  <h3 style="margin:28px 0 12px">Depois de instalado: três jeitos de usar</h3>
+  <div class="g3">
+    <div class="card o"><span class="lbl">Hoje, na aula</span><h3 style="margin:6px 0">A sessão completa</h3><p><em>"Segundo, quero destravar minha próxima jogada."</em> Ele diagnostica sua posição, constrói o lance forçado e escreve a mensagem real. Leva de 20 a 60 minutos.</p></div>
+    <div class="card s m"><span class="lbl">Toda semana</span><h3 style="margin:6px 0">O check-in</h3><p>Escreva <em>"check-in"</em> e cole o Plano de Jogo. Ele pede as falas literais das respostas, classifica os sinais e reavalia a sua posição.</p></div>
+    <div class="card"><span class="lbl">Antes de uma conversa</span><h3 style="margin:6px 0">O ensaio</h3><p><em>"Faça o papel de cliente cético e ataque esta oferta"</em>, <em>"leia estas falas"</em> ou <em>"faça a conta de preço para este cliente"</em>.</p></div>
+  </div>
+  <p style="margin-top:14px;color:var(--ink2)">Quanto mais material real você cola (dossiê, oferta, frases exatas dos clientes), melhor ele joga. Quando falta um dado, ele não inventa: marca como "a descobrir" e transforma a descoberta em missão.</p>
+</section>
+
+<style>
+.qz{display:grid;gap:10px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--ivory)}
+.q .tabs button{min-height:38px;padding:.35rem .9rem}
+.pos{display:grid;gap:8px}
+.pos .big{font:700 clamp(1.6rem,1.2rem + 1.4vw,2.2rem) var(--h)}
+.ptable{width:100%;border-collapse:collapse;font-size:.93rem}
+.ptable th{font:600 .75rem var(--m);text-align:left;padding:10px;background:var(--ochre);border-bottom:1px solid var(--line)}
+.ptable td{padding:10px;border-bottom:1px solid var(--soft);vertical-align:top}
+.ptable tr.hi td{background:var(--sage)}
+.tw{border:1px solid var(--line);border-radius:var(--leaf);overflow:hidden;background:var(--ivory);margin-top:18px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}}
+</style>
+<section class="ch" id="posicao">
+  <div class="chh"><span class="lbl">Capítulo 3 · Diagnóstico</span><h2>Em que posição está o seu tabuleiro?</h2>
+  <p>O Segundo faz este diagnóstico em conversa. Aqui está a versão rápida, para você ter a resposta antes de abrir a IA. Responda as quatro perguntas na ordem.</p></div>
+  <div class="ga">
+    <div class="qz" id="diag"></div>
+    <div class="card o pos" aria-live="polite">
+      <span class="lbl">Sua posição</span>
+      <div class="big" id="posName">Responda as perguntas</div>
+      <p id="posWhy">O diagnóstico aparece aqui assim que você responder.</p>
+      <p id="posRisk" style="font-weight:600;color:var(--terra)"></p>
+      <a class="btn pri" href="#lance" id="posGo" hidden>Ver o meu lance forçado</a>
+    </div>
+  </div>
+  <blockquote style="margin-top:18px"><b>Regra de desempate</b>: na dúvida entre duas posições, fique com a mais baixa. O gargalo anterior sempre trava o seguinte. Quem tem tese sem prazo ainda está na Posição 1.</blockquote>
+  <div class="tw">
+    <table class="ptable stack"><thead><tr><th>Posição</th><th>Sinal que define</th><th>Onde travou</th><th>Lance forçado</th></tr></thead><tbody id="ptab"></tbody></table>
+  </div>
+</section>
+
+<style>
+.ck{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.ck li{padding:8px 12px;border:1px solid var(--soft);border-radius:12px;background:var(--bg);font-size:.93rem}
+</style>
+<section class="ch" id="lance">
+  <div class="chh"><span class="lbl">Capítulo 4 · O lance forçado</span><h2>Um artefato concreto, feito com o seu caso real</h2>
+  <p>No xadrez, um <strong>lance forçado</strong> é aquele que a posição exige: qualquer outro piora o jogo. Para cada posição existe um entregável que você leva pronto desta aula.</p></div>
+  <div class="tabs" id="lTabs" role="tablist" aria-label="Posição"></div>
+  <div class="ga" style="margin-top:16px">
+    <div class="card">
+      <span class="lbl" id="lTag"></span>
+      <h3 id="lTitle" style="margin-top:6px"></h3>
+      <p id="lDesc" style="margin-top:8px"></p>
+      <span class="lbl" style="color:var(--teal)">Peça ao Segundo</span>
+      <div class="prompt" id="lPrompt"></div>
+      <button data-copy="lPrompt">Copiar comando</button> <span class="note" id="note-lPrompt" aria-live="polite"></span>
+    </div>
+    <div class="card s m">
+      <h3>Teste do advogado do diabo</h3>
+      <p>Antes de dar o artefato por pronto, confira se ele resiste a estes ataques:</p>
+      <ul class="ck" id="lCheck"></ul>
+      <p style="margin-top:12px;font-size:.9rem">Na Posição 1, a mensagem de hoje é uma conversa de validação da tese: perguntar a alguém do público como resolve hoje o problema que você está antecipando. Se algum item falhar, peça: <em>"Segundo, ataque este ponto e me ajude a corrigir."</em></p>
+    </div>
+  </div>
+</section>
+
+<style>
+.obs label{margin-bottom:6px}
+</style>
+<section class="ch" id="simul">
+  <div class="chh"><span class="lbl">Capítulo 5 · Simultânea ao vivo</span><h2>Três ou quatro tabuleiros analisados em público</h2>
+  <p>O professor escolhe alguns alunos, de posições diferentes, e analisa o tabuleiro de cada um diante da turma. Quem não está na mesa aprende vendo a partida dos outros, porque quase sempre o lance do colega é o seu lance de amanhã.</p></div>
+  <div class="g3">
+    <div class="card o"><span class="lbl">Quem vai para a mesa</span><h3 style="margin:6px 0">Um tabuleiro por posição</h3><p>Prioridade para quem se ofereceu e trouxe material real: dossiê, oferta, falas literais de conversas ou uma proposta.</p></div>
+    <div class="card s m"><span class="lbl">O que se mostra</span><h3 style="margin:6px 0">A tela do Segundo</h3><p>O aluno compartilha a conversa com o agente. O professor aponta onde a IA acertou, onde aceitou algo fraco e qual lance jogaria.</p></div>
+    <div class="card"><span class="lbl">Tempo por mesa</span><h3 style="margin:6px 0">Cerca de 7 minutos</h3><p>Diagnóstico em um minuto, o ponto fraco do artefato em três, o lance e a mensagem real nos últimos três.</p></div>
+  </div>
+  <div class="card m obs" style="margin-top:18px">
+    <h3>Ficha de quem observa</h3>
+    <p style="color:var(--ink2);font-size:.92rem">Enquanto assiste, marque o que se aplica ao seu tabuleiro também.</p>
+    <div class="g2" style="margin-top:10px">
+      <label class="chk"><input type="checkbox" data-k="o1"> O cliente da proposta não tinha nome nem cargo</label>
+      <label class="chk"><input type="checkbox" data-k="o2"> O preço saiu do esforço, não da conta do cliente</label>
+      <label class="chk"><input type="checkbox" data-k="o3"> Um elogio estava sendo contado como validação</label>
+      <label class="chk"><input type="checkbox" data-k="o4"> Faltava o fora de escopo</label>
+      <label class="chk"><input type="checkbox" data-k="o5"> A oferta era o sistema completo, não a menor fatia vendável</label>
+      <label class="chk"><input type="checkbox" data-k="o6"> O lance estava adiado havia mais de duas semanas</label>
+    </div>
+  </div>
+</section>
+
+<style>
+.msg{font:.98rem/1.6 var(--b);white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:var(--leaf2);padding:16px;min-height:150px}
+.sent{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+</style>
+<section class="ch" id="peca">
+  <div class="chh"><span class="lbl">Capítulo 6 · O lance de hoje</span><h2>Peça tocada, peça jogada</h2>
+  <p>No xadrez de torneio, quem toca uma peça é obrigado a movê-la. Esta é a regra do encontro: antes de sair, cada um envia uma mensagem real para uma pessoa real.</p></div>
+  <blockquote style="margin-bottom:18px"><b>Ficar parado também é um lance.</b> Não enviar a mensagem parece seguro, mas devolve o tempo ao concorrente e mantém a tese sem nenhum dado do mercado. Adiar é a jogada mais cara do tabuleiro, só que não aparece na fatura.</blockquote>
+  <div class="ga">
+    <form class="card" id="msgForm" style="display:grid;gap:12px">
+      <label class="f">Para quem (nome)<input id="mTo" autocomplete="off" placeholder="Ex.: Marcos"></label>
+      <label class="f">Contexto em comum<input id="mCtx" autocomplete="off" placeholder="Ex.: conversamos na feira do setor em outubro"></label>
+      <label class="f">A dor que você quer entender<input id="mPain" autocomplete="off" placeholder="Ex.: o fechamento das notas que toma a sexta-feira da equipe"></label>
+      <label class="f">Moeda do pedido
+        <select id="mCoin">
+          <option value="tempo">Tempo: 15 minutos de conversa</option>
+          <option value="reputacao">Reputação: indicação de quem sofre com isso</option>
+          <option value="dinheiro">Dinheiro: vaga de diagnóstico pago</option>
+        </select></label>
+      <label class="f" id="mPriceWrap" hidden>Preço do diagnóstico (R$)<input id="mPrice" inputmode="numeric" autocomplete="off" placeholder="Ex.: 900"></label>
+      <label class="f">Canal
+        <select id="mCh"><option value="wa">WhatsApp</option><option value="mail">E-mail</option><option value="li">LinkedIn</option></select></label>
+    </form>
+    <div class="card s m">
+      <span class="lbl">Rascunho da sua mensagem</span>
+      <div class="msg" id="mOut" aria-live="polite"></div>
+      <div class="sent">
+        <button data-copy="mOut">Copiar mensagem</button>
+        <button class="pri" id="sentBtn">Enviei</button>
+        <span class="note" id="note-mOut" aria-live="polite"></span>
+      </div>
+      <p style="margin-top:12px;font-size:.9rem">Leve este rascunho ao Segundo para ajustar o tom: <em>"Segundo, revise esta mensagem para [nome], sem diminuir o pedido."</em> A mensagem pergunta pela dor; ela não apresenta a solução inteira.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+#planOut{font:.85rem/1.6 var(--m);white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:var(--leaf);padding:16px}
+</style>
+<section class="ch" id="plano">
+  <div class="chh"><span class="lbl">Capítulo 7 · Plano de Jogo</span><h2>O que acontece nos próximos sete dias</h2>
+  <p>O Segundo fecha cada sessão com um Plano de Jogo. Monte a sua versão aqui, copie e guarde. No próximo encontro, você traz a resposta do mercado, não a intenção.</p></div>
+  <div class="ga">
+    <form class="card" id="planForm" style="display:grid;gap:12px">
+      <label class="f">Lance forçado entregue hoje<input id="pLance" autocomplete="off" placeholder="Ex.: oferta de diagnóstico pago a R$ 900"></label>
+      <label class="f">Todo dia<input id="pDia" autocomplete="off" placeholder="Ex.: 30 min protegidos, das 7h30 às 8h, para a próxima jogada"></label>
+      <label class="f">Esta semana<input id="pSem" autocomplete="off" placeholder="Ex.: 3 conversas com o roteiro Contexto → Dor → Oferta → Pedido"></label>
+      <label class="f">Data do check-in<input id="pData" type="date"></label>
+    </form>
+    <div class="card o m">
+      <div id="planOut" aria-live="polite"></div>
+      <div class="sent"><button data-copy="planOut">Copiar Plano de Jogo</button><span class="note" id="note-planOut" aria-live="polite"></span></div>
+      <p style="margin-top:12px;font-size:.9rem">No dia do check-in, abra o Segundo, escreva <strong>"check-in"</strong> e cole este plano. Ele vai pedir as falas literais de cada resposta e reavaliar a sua posição. Subir de posição é o único progresso que conta.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.quiz{border:1px solid var(--line);border-radius:var(--leaf);background:var(--ivory);padding:clamp(16px,3vw,30px);display:grid;gap:14px}
+.pips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.pips i{height:10px;border-radius:var(--pill);border:1px solid var(--line);background:var(--bg)}
+.pips i.cur{background:var(--terra)}.pips i.ok{background:var(--ok)}.pips i.no{background:var(--bad)}
+.opt{width:100%;justify-content:flex-start;text-align:left;border-radius:var(--leaf2);padding:12px 16px;line-height:1.45;background:var(--bg)}
+.opt.ok{background:var(--okbg);border:2px solid var(--ok)}.opt.no{background:var(--badbg);border:2px solid var(--bad)}
+.fb{padding:12px 16px;border-radius:var(--leaf);border:1px solid var(--line)}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}.fb.no{background:var(--badbg);border-color:var(--bad)}
+.qnav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--soft);padding-top:12px}
+button:disabled{opacity:.45;cursor:not-allowed}
+</style>
+<section class="ch" id="quiz">
+  <div class="chh"><span class="lbl">Capítulo 8 · Verificação</span><h2>Quiz da Simultânea</h2>
+  <p>Cinco questões que juntam os quatro encontros. Cada alternativa mostra o porquê.</p></div>
+  <div class="quiz">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><span class="lbl" id="qStep"></span><span class="lbl" id="qScore" style="color:var(--teal)"></span></div>
+    <div class="pips" id="pips"><i></i><i></i><i></i><i></i><i></i></div>
+    <div id="qBody" style="display:grid;gap:10px"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap" style="border-top:1px solid var(--line);padding-top:20px;padding-bottom:40px;margin-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--ink2);font-size:.9rem">
+  <span><strong>Destrave · Encontro 4 — A Simultânea</strong> · Prof. Adriano</span>
+  <span>A abertura cria a posição. O lance de hoje é o que a transforma em partida.</span>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={};
+try{S=JSON.parse(localStorage.getItem('simultanea')||'{}')||{}}catch(e){S={}}
+const save=()=>{try{localStorage.setItem('simultanea',JSON.stringify(S))}catch(e){}};
+
+/* progresso de leitura */
+const prog=$('prog');
+addEventListener('scroll',()=>{const d=document.documentElement;const m=d.scrollHeight-innerHeight;prog.style.width=(m>0?Math.min(100,scrollY/m*100):0)+'%'},{passive:true});
+
+/* cap 1 */
+const SELF=[
+ 'Zero conversas não é fracasso; é a lacuna saber-fazer aparecendo. Hoje o seu objetivo é um só: sair com a primeira mensagem enviada.',
+ 'Você já tocou o mercado. Hoje o trabalho é ler as falas literais e separar elogio de compromisso.',
+ 'Você tem dados. Agora o lance é transformar a melhor conversa em uma proposta de diagnóstico pago.',
+ 'Dinheiro entrou. Hoje o lance é tirar isso do avulso: linha de base, fora de escopo e recorrência.'];
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b));
+  $('selfOut').textContent=SELF[+b.dataset.s];S.self=+b.dataset.s;save();}));
+if(S.self!=null){const b=document.querySelector(`[data-s="${S.self}"]`);if(b)b.click();}
+
+/* cap 2 instalação */
+const INST={
+ claude:{steps:[
+  'Confirme que a criação de arquivos está ligada: em <strong>Configurações › Capacidades</strong>, ative <em>Code execution and file creation</em> (em alguns layouts aparece como <em>Create and edit files</em>).',
+  'Abra <strong>Customize › Skills</strong> no claude.ai ou no app.',
+  'Clique em enviar skill e selecione o arquivo <code>o-segundo-destrave.zip</code>, sem descompactar.',
+  'Confira que <em>o-segundo-destrave</em> aparece na lista e que o botão está ligado.',
+  'Abra uma conversa nova e faça o teste ao lado.'],
+  note:'Em planos Team e Enterprise, o administrador precisa liberar as Skills nas configurações da organização. Se a opção não aparecer, fale com quem administra a conta.'},
+ gpt:{steps:[
+  'No ChatGPT, abra a área <strong>Skills</strong> no menu lateral.',
+  'Clique em <strong>Criar</strong> (ou Adicionar) e escolha <strong>Upload from your computer</strong>.',
+  'Selecione o arquivo <code>o-segundo-destrave.zip</code>, sem descompactar.',
+  'Aguarde a verificação automática. A maioria das skills é liberada na hora; algumas ficam em revisão.',
+  'Abra uma conversa nova e faça o teste ao lado.'],
+  note:'As Skills não estão disponíveis em todas as contas do ChatGPT. Se a área Skills não aparecer no seu menu, use o Plano B.'},
+ b:{steps:[
+  'Descompacte o arquivo. Dentro da pasta há o <code>SKILL.md</code> e a pasta <code>references</code> com quatro arquivos.',
+  'Crie um <strong>Projeto</strong> no Claude ou um <strong>GPT personalizado</strong> no ChatGPT, com o nome "O Segundo".',
+  'Cole o conteúdo inteiro do <code>SKILL.md</code> no campo de instruções.',
+  'Adicione os quatro arquivos da pasta <code>references</code> como arquivos de conhecimento.',
+  'Abra uma conversa dentro do projeto ou do GPT e faça o teste ao lado.'],
+  note:'O Plano B funciona em qualquer conta e dá o mesmo resultado. A diferença é que a skill é acionada automaticamente em qualquer conversa, e o projeto só funciona dentro dele.'}};
+const instBtns=document.querySelectorAll('[data-p]');
+const showInst=k=>{instBtns.forEach(b=>{const on=b.dataset.p===k;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  $('instSteps').innerHTML=INST[k].steps.map(s=>`<li><span>${s}</span></li>`).join('');$('instNote').textContent=INST[k].note;S.inst=k;save();};
+instBtns.forEach(b=>b.addEventListener('click',()=>showInst(b.dataset.p)));
+showInst(INST[S.inst]?S.inst:'claude');
+
+/* checkboxes persistentes */
+S.chk=S.chk||{};
+document.querySelectorAll('input[data-k]').forEach(c=>{c.checked=!!S.chk[c.dataset.k];c.addEventListener('change',()=>{S.chk[c.dataset.k]=c.checked;save()})});
+
+/* cap 3 diagnóstico */
+const POS=[
+ {n:'1 · Sem tese',sig:'Não sabe qual é a próxima jogada, ou ela não tem prazo',onde:'Encontro 1',lance:'A partida completa da Aula 1, em quatro fases, até o Dossiê da Próxima Jogada',
+  why:'Sem uma tese com prazo, não há o que levar ao mercado. Visão sem prazo é só opinião.',risk:'Risco principal: o cenário muda no meio do caminho e você nem percebe, porque não há tese para comparar com os dados.'},
+ {n:'2 · Tese sem conversa',sig:'Tem tese, mas menos de 3 conversas reais com quem paga',onde:'Encontro 2',lance:'VMV em uma frase, oferta de uma página, roteiro e lista dos 10 primeiros nomes',
+  why:'A tese existe, mas ainda não encontrou o advogado do diabo que não aceita argumento: o mercado.',risk:'Risco principal: ninguém querer pagar pela novidade, e você descobrir isso tarde.'},
+ {n:'3 · Conversa sem dinheiro',sig:'Conversou, mas nenhum pagamento, sinal ou contrato',onde:'Encontros 2 e 3',lance:'Leitura dos sinais e proposta de diagnóstico pago',
+  why:'Há conversas, mas a moeda que valida ainda não apareceu. Provavelmente há elogios sendo contados como sinal.',risk:'Risco principal: confundir elogio com demanda e continuar construindo para quem não vai comprar.'},
+ {n:'4 · Dinheiro sem sistema',sig:'Já vendeu, mas avulso, por hora ou sem linha de base',onde:'Encontro 3',lance:'Proposta nas 5 dimensões, conta de preço e recorrência',
+  why:'Você já cobra, mas cada venda recomeça do zero. Sem linha de base, não há prova para vender a fase 2.',risk:'Risco principal: a operação atual engolir o tempo e a próxima jogada nunca sair do avulso.'}];
+$('ptab').innerHTML=POS.map((p,i)=>`<tr data-r="${i}"><td><strong>${p.n}</strong></td><td>${p.sig}</td><td>${p.onde}</td><td>${p.lance}</td></tr>`).join('');
+const QS=['Você tem uma próxima jogada definida, com prazo em meses?','Você conversou com pelo menos 3 pessoas que poderiam pagar por ela?','Alguém já pagou, deu sinal ou assinou algo?','Você cobra com linha de base medida, escopo e fora de escopo por escrito?'];
+S.diag=Array.isArray(S.diag)&&S.diag.length===4?S.diag:[null,null,null,null];
+const renderDiag=()=>{
+  $('diag').innerHTML=QS.map((q,i)=>`<div class="q"><span>${q}</span><div class="tabs"><button data-q="${i}" data-v="1" class="${S.diag[i]===1?'on':''}">Sim</button><button data-q="${i}" data-v="0" class="${S.diag[i]===0?'on':''}">Não</button></div></div>`).join('');
+  let pos=null;
+  if(S.diag[0]===0)pos=0;else if(S.diag[0]===1&&S.diag[1]===0)pos=1;else if(S.diag[1]===1&&S.diag[2]===0)pos=2;else if(S.diag[2]===1&&S.diag[3]===0)pos=3;
+  else if(S.diag.every(v=>v===1))pos=4;
+  document.querySelectorAll('#ptab tr').forEach(r=>r.classList.toggle('hi',+r.dataset.r===pos));
+  if(pos===null){$('posName').textContent='Responda as perguntas';$('posWhy').textContent='O diagnóstico aparece aqui assim que você responder.';$('posRisk').textContent='';$('posGo').hidden=true;}
+  else if(pos===4){$('posName').textContent='Acima das quatro posições';$('posWhy').textContent='Você tem tese, conversas, dinheiro e sistema. Seu lance é escalar: use a Posição 4 para revisar a recorrência e leve sua partida para a mesa da simultânea, porque a turma aprende com ela.';$('posRisk').textContent='';$('posGo').hidden=false;S.pos=3;}
+  else{const p=POS[pos];$('posName').textContent=p.n;$('posWhy').textContent=p.why;$('posRisk').textContent=p.risk;$('posGo').hidden=false;S.pos=pos;}
+  if(pos!==null)showLance(S.pos);save();};
+$('diag').addEventListener('click',e=>{const b=e.target.closest('button[data-q]');if(!b)return;const i=+b.dataset.q;S.diag[i]=+b.dataset.v;for(let j=i+1;j<4;j++)if(S.diag[i]===0)S.diag[j]=null;renderDiag();});
+
+/* cap 4 lance */
+const LANCE=[
+ {t:'A partida completa da Aula 1',d:'O Segundo joga com você as quatro fases, trocando de papel a cada uma: Radar (visão de futuro e tese com prazo), Decompositor (meses, semanas e missão diária), Advogado do Diabo (pré-mortem, viés de confirmação, falácia narrativa e cisne negro) e Estrategista de Atenção (Fazer, Convencer e Atrair). Você sai com o Dossiê da Próxima Jogada. A partida completa leva de 40 a 60 minutos; em aula, avise o tempo e ele faz as Fases 1 e 2 completas e as Fases 3 e 4 na versão rápida.',
+  p:'Segundo, estou na Posição 1. Faço [o que faço hoje] para [público] e cobro [como cobro].\nJogue comigo a partida completa da Aula 1, nas quatro fases.\nEstou em aula e temos 30 minutos.',
+  c:['A tese responde ao que vai ficar escasso quando o consenso de hoje virar commodity?','Ela torna obsoleto o que você vende hoje (autocanibalização) e tem prazo em meses?','Os primeiros 90 dias descem até uma missão diária com horário fixo?','Você listou os seus próprios motivos de fracasso antes de ouvir os da IA?','O pilar de atenção com a menor nota tem uma ação por semana?']},
+ {t:'Kit da Abertura',d:'Você sai com a VMV em uma frase, a oferta de uma página em 5 blocos, o nome da categoria, a narrativa em 3 frases, o roteiro adaptado e os 10 primeiros nomes.',
+  p:'Segundo, estou na Posição 2. Minha tese é [tese] em [X] meses.\nMonte comigo o Kit da Abertura: VMV, oferta de 1 página, categoria, "por que agora" e roteiro.\nDepois me ajude a listar os 10 primeiros nomes.',
+  c:['A VMV pode ser entregue em até 7 dias e cobrada hoje?','A promessa mostra o antes e o depois em 10 segundos?','Existe um mecanismo único, ou a oferta vira disputa de preço?','O preço está escrito, com condição de pioneiro?']},
+ {t:'Leitura de sinais e diagnóstico pago',d:'Você sai com cada conversa classificada (sinal falso ou real, e qual moeda) e com uma oferta de diagnóstico pago para o sinal mais quente.',
+  p:'Segundo, estou na Posição 3. Aqui estão as falas literais das minhas conversas:\n[cole as falas]\nClassifique cada sinal e monte comigo uma oferta de diagnóstico pago para a pessoa mais quente.',
+  c:['Algum "que ideia legal" foi contado como validação?','A oferta pergunta quanto a dor custa hoje?','O diagnóstico tem preço e prazo, e é abatido da implementação?','O primeiro destinatário tem nome?']},
+ {t:'Proposta nas cinco dimensões',d:'Você sai com a conta do cliente feita passo a passo, a proposta com escopo e fora de escopo, a linha de base, os três preços e a fase 2 condicionada ao resultado.',
+  p:'Segundo, estou na Posição 4. Meu cliente é [nome, cargo e empresa] e a tarefa toma [horas/dia] de alguém que custa [R$/hora].\nFaça a conta comigo e escreva a proposta nas 5 dimensões, com os três preços.',
+  c:['A dor tem dono com nome e cargo?','O fora de escopo tem um motivo técnico escrito?','A linha de base foi medida, não estimada?','O preço sai da conta do cliente, não das suas horas?']}];
+$('lTabs').innerHTML=POS.map((p,i)=>`<button role="tab" data-l="${i}">${p.n}</button>`).join('');
+function showLance(i){const L=LANCE[i];document.querySelectorAll('[data-l]').forEach(b=>{const on=+b.dataset.l===i;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  $('lTag').textContent='Posição '+POS[i].n;$('lTitle').textContent=L.t;$('lDesc').textContent=L.d;$('lPrompt').textContent=L.p;
+  $('lCheck').innerHTML=L.c.map(x=>`<li>${x}</li>`).join('');}
+$('lTabs').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(b){showLance(+b.dataset.l);S.pos=+b.dataset.l;save();}});
+showLance(Number.isInteger(S.pos)?S.pos:1);
+renderDiag();
+
+/* cap 6 mensagem */
+S.m=S.m||{};
+const mIds=['mTo','mCtx','mPain','mCoin','mPrice','mCh'];
+mIds.forEach(id=>{const el=$(id);if(S.m[id]!=null)el.value=S.m[id];el.addEventListener("input",()=>{S.m[id]=el.value;save();renderMsg();renderPlan()})});
+function renderMsg(){
+  const v=id=>($(id).value||'').trim();
+  const to=v('mTo')||'[nome]',ctx=v('mCtx'),pain=v('mPain')||'[a dor]',coin=v('mCoin'),ch=v('mCh'),price=v('mPrice')||'[valor]';
+  $('mPriceWrap').hidden=coin!=='dinheiro';
+  const ola=ch==='mail'?`Olá, ${to}, tudo bem?`:`Oi, ${to}, tudo bem?`;
+  const lig=ctx?`${ctx[0].toUpperCase()+ctx.slice(1)}, e fiquei pensando numa coisa que talvez faça sentido para você.`:'Estou estudando um problema que talvez faça sentido para você.';
+  const per=`Hoje, como vocês resolvem ${pain}? E quanto isso custa em tempo da equipe?`;
+  const ped={tempo:'Você teria 15 minutos esta semana para eu entender melhor? Quinta ou sexta, no horário que for melhor para você.',
+   reputacao:'Se não for algo que pesa aí, você conhece alguém que sofre com isso e que valeria eu conversar?',
+   dinheiro:`Estou abrindo 3 vagas de diagnóstico: em poucos dias eu meço quanto isso custa hoje e devolvo o retrato do processo. São R$ ${price}, abatidos se você seguir com a implementação. Quer uma das vagas?`}[coin];
+  const fim=ch==='mail'?'\n\nUm abraço,\n[seu nome]':'';
+  $('mOut').textContent=`${ola}\n${lig}\n${per}\n${ped}${fim}`;
+  if(ch==='mail')$('mOut').textContent=`Assunto: ${pain.length<60?pain[0].toUpperCase()+pain.slice(1):'Uma pergunta rápida'}\n\n`+$('mOut').textContent;
+}
+renderMsg();
+$('msgForm').addEventListener('submit',e=>e.preventDefault());
+const sentBtn=$('sentBtn');
+const renderSent=()=>{sentBtn.textContent=S.sent?'Enviada. Peça jogada.':'Enviei';sentBtn.classList.toggle('on',!!S.sent);renderPlan()};
+sentBtn.addEventListener('click',()=>{S.sent=!S.sent;save();renderSent()});
+
+/* cap 7 plano */
+S.p=S.p||{};
+const pIds=['pLance','pDia','pSem','pData'];
+pIds.forEach(id=>{const el=$(id);if(S.p[id]!=null)el.value=S.p[id];el.addEventListener('input',()=>{S.p[id]=el.value;save();renderPlan()})});
+if(!$('pData').value){const d=new Date();d.setDate(d.getDate()+7);const z=n=>String(n).padStart(2,'0');$('pData').value=`${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`;}
+function renderPlan(){
+  const v=id=>($(id).value||'').trim();const hoje=new Date();
+  const fmt=s=>{if(!s)return'[data]';const [y,m,d]=s.split('-');return`${d}/${m}/${y}`};
+  const pos=Number.isInteger(S.pos)?POS[S.pos]:null;
+  $('planOut').textContent=[
+   `PLANO DE JOGO · ${hoje.toLocaleDateString('pt-BR')}`,
+   `Posição: ${pos?pos.n:'[faça o diagnóstico no capítulo 3]'}`,
+   pos?pos.risk:'',
+   `Lance forçado entregue: ${v('pLance')||'[preencha]'}`,'',
+   'PEÇA TOCADA',
+   `Para: ${v('mTo')||'[nome]'} · Canal: ${$('mCh').selectedOptions[0].text}`,
+   `Status: ${S.sent?'enviada':'a enviar ainda hoje'}`,'',
+   'PRÓXIMOS 7 DIAS',
+   `- Todo dia: ${v('pDia')||'[preencha]'}`,
+   `- Esta semana: ${v('pSem')||'[preencha]'}`,
+   '- Registro: anotar as falas literais de cada resposta','',
+   `Próximo check-in: ${fmt(v('pData'))} · Diga ao Segundo "check-in" e cole este plano.`].filter((l,i)=>!(i===2&&!l)).join('\n');}
+$('planForm').addEventListener('submit',e=>e.preventDefault());
+renderSent();
+
+/* copiar */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const id=b.dataset.copy;const n=$('note-'+id);
+  const txt=$(id).textContent;const done=m=>{if(n){n.textContent=m;setTimeout(()=>n.textContent='',2200)}};
+  try{navigator.clipboard.writeText(txt).then(()=>done('Copiado.'),()=>done('Selecione o texto e copie manualmente.'))}catch(err){done('Selecione o texto e copie manualmente.')}});
+
+/* cap 8 quiz */
+const QZ=[
+ {q:'Por que o quarto encontro não é uma recapitulação dos três anteriores?',o:[
+  ['Porque o conteúdo dos encontros anteriores já está ultrapassado.',0,'Não. O método continua inteiro; ele é a base do Segundo.'],
+  ['Porque a trava da turma é a lacuna saber-fazer: o que falta é executar o lance, e mais conteúdo pode virar substituto da ação.',1,'Isso. Os três encontros terminaram com o mesmo pedido, ir ao mercado. Hoje cada um faz o lance.'],
+  ['Porque a IA substitui a necessidade de entender o método.',0,'Não. O Segundo amplia a visão, mas quem decide e quem vai ao mercado é você.']]},
+ {q:'Na dúvida entre a Posição 2 e a Posição 3, qual você escolhe?',o:[
+  ['A Posição 3, porque é mais avançada e motiva mais.',0,'É a tentação comum, mas pular o gargalo faz você construir sobre uma base que ainda trava.'],
+  ['Tanto faz, porque o lance forçado é o mesmo.',0,'Não. Cada posição tem um entregável diferente.'],
+  ['A Posição 2, porque o gargalo anterior sempre trava o seguinte.',1,'Isso. Na dúvida, fique com a posição mais baixa.']]},
+ {q:'Um contato responde: "Faz todo sentido, me manda mais informações." O que o Segundo faz?',o:[
+  ['Classifica como sinal falso e propõe perguntar qual dúvida específica falta para decidir.',1,'Isso. Não envolve nenhuma moeda: nem tempo, nem reputação, nem dinheiro.'],
+  ['Classifica como sinal real na moeda tempo, porque ele vai ler o material.',0,'Prometer ler depois não é gastar tempo. Tempo real é marcar a conversa com quem decide.'],
+  ['Sugere mandar um PDF bem caprichado para converter o interesse.',0,'O PDF é a saída confortável do sinal falso. O lance é fazer um pedido concreto.']]},
+ {q:'Qual é a melhor mensagem para o lance de hoje?',o:[
+  ['Uma apresentação completa da solução, com todos os módulos e o preço cheio.',0,'Pitch antes do contexto gera elogio e nenhum compromisso.'],
+  ['Uma mensagem curta, para uma pessoa com nome, que pergunta pela dor e faz um pedido que consome uma moeda.',1,'Isso: peça tocada, peça jogada, e com um pedido que o mercado precisa responder.'],
+  ['Um post nas redes sociais para ver quem demonstra interesse.',0,'Curtidas têm custo zero para quem clica. São métrica de vaidade, não sinal.']]},
+ {q:'O que você traz para o check-in daqui a sete dias?',o:[
+  ['Um plano mais detalhado para os próximos três meses.',0,'Plano sem resposta do mercado é opinião. O check-in pede dados.'],
+  ['A sensação sobre como a semana foi.',0,'A sensação não mostra se você subiu de posição.'],
+  ['As falas literais das respostas, o que foi feito e o que foi adiado, para o Segundo reavaliar a posição.',1,'Isso. Subir de posição é o único progresso que conta.']]}];
+S.qa=Array.isArray(S.qa)&&S.qa.length===5?S.qa:[null,null,null,null,null];S.qi=Number.isInteger(S.qi)?S.qi:0;
+function renderQuiz(){
+  const score=S.qa.reduce((a,v,i)=>a+(v!==null&&QZ[i].o[v][1]?1:0),0);
+  $('qScore').textContent=`Pontuação: ${score} / 5`;
+  [...$('pips').children].forEach((p,i)=>{p.className=S.qa[i]!==null?(QZ[i].o[S.qa[i]][1]?'ok':'no'):(i===S.qi&&!S.qd?'cur':'')});
+  if(S.qd){$('qStep').textContent='Resultado';
+    const msg=score===5?'Domínio completo. Agora o que conta é a mensagem enviada.':score>=3?'Boa base. Revise as questões em vermelho antes do check-in.':'Vale reler os capítulos 3 e 6 antes de jogar o seu lance.';
+    $('qBody').innerHTML=`<h3>Você acertou ${score} de 5.</h3><p>${msg}</p><div><button class="pri" id="qRe">Refazer o quiz</button></div>`;
+    $('qRe').addEventListener('click',()=>{S.qa=[null,null,null,null,null];S.qi=0;S.qd=false;save();renderQuiz()});return;}
+  const Q=QZ[S.qi],a=S.qa[S.qi];$('qStep').textContent=`Questão ${S.qi+1} de 5`;
+  $('qBody').innerHTML=`<h3>${Q.q}</h3>`+Q.o.map((o,i)=>`<button class="opt ${a===i?(o[1]?'ok':'no'):''}" data-o="${i}" ${a!==null?'disabled':''}><strong>${'ABC'[i]})</strong>&nbsp;${o[0]}</button>`).join('')+
+   (a!==null?`<div class="fb ${Q.o[a][1]?'ok':'no'}" role="status"><strong>${Q.o[a][1]?'Correto.':'Ainda não.'}</strong> ${Q.o[a][2]}</div>`:'')+
+   `<div class="qnav"><button id="qPrev" ${S.qi===0?'disabled':''}>Anterior</button><button class="pri" id="qNext" ${a===null?'disabled':''}>${S.qi===4?'Ver resultado':'Próxima'}</button></div>`;
+  $('qBody').querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{S.qa[S.qi]=+b.dataset.o;save();renderQuiz()}));
+  $('qPrev').addEventListener('click',()=>{S.qi--;save();renderQuiz()});
+  $('qNext').addEventListener('click',()=>{if(S.qi<4)S.qi++;else S.qd=true;save();renderQuiz()});}
+renderQuiz();
+}
+</script>
+</body>
+</html>
